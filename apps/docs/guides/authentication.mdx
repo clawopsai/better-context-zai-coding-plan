@@ -14,6 +14,7 @@ Supported providers:
 
 - `opencode` (API key)
 - `openrouter` (API key)
+- `zai-coding-plan` (API key)
 - `openai` (OAuth, no API keys)
 - `github-copilot` (OAuth device flow)
 - `openai-compat` (optional API key)
@@ -25,6 +26,7 @@ Environment variable overrides:
 
 - `OPENCODE_API_KEY` (for provider `opencode`)
 - `OPENROUTER_API_KEY` (for provider `openrouter`)
+- `ZAI_CODING_PLAN_API_KEY` (for provider `zai-coding-plan`)
 - `MINIMAX_API_KEY` (for provider `minimax`)
 
 ### Connect or disconnect
@@ -37,6 +39,10 @@ btca wipe
 
 `btca connect` performs OAuth for `openai` and `github-copilot`, prompts for API keys when
 required, and falls back to `opencode auth --provider <provider>` for other providers.
+
+For `zai-coding-plan`, btca uses the built-in OpenAI-compatible endpoint at
+`https://api.z.ai/api/coding/paas/v4`. You only need to provide an API key and then select a
+supported model such as `GLM-4.7` or `GLM-4.5-air`.
 
 `btca wipe` removes BTCA config files in the current directory and global BTCA config files
 (with a confirmation prompt unless `--yes` is passed).

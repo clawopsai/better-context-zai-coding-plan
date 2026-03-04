@@ -153,6 +153,7 @@ async function runBtcaAuth(providerId: string): Promise<boolean> {
 	if (
 		providerId === 'opencode' ||
 		providerId === 'openrouter' ||
+		providerId === 'zai-coding-plan' ||
 		providerId === 'anthropic' ||
 		providerId === 'minimax' ||
 		providerId === 'google'

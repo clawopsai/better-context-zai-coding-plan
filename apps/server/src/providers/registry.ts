@@ -11,6 +11,7 @@ import { createOpenAICodex } from './openai.ts';
 import { createOpenAICompat } from './openai-compat.ts';
 import { createOpenRouter } from './openrouter.ts';
 import { createMinimaxProvider } from './minimax.ts';
+import { createZaiCodingPlan } from './zai-coding-plan.ts';
 
 // Type for provider factory options
 export type ProviderOptions = {
@@ -48,6 +49,9 @@ export const PROVIDER_REGISTRY: Record<string, ProviderFactory> = {
 
 	// OpenRouter (OpenAI-compatible gateway)
 	openrouter: createOpenRouter as ProviderFactory,
+
+	// Z.AI Coding Plan (OpenAI-compatible gateway)
+	'zai-coding-plan': createZaiCodingPlan as ProviderFactory,
 
 	// MiniMax (Anthropic-compatible gateway)
 	minimax: createMinimaxProvider as ProviderFactory

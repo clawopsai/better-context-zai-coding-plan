@@ -24,6 +24,7 @@ const PROVIDER_AUTH_TYPES: Record<string, readonly AuthType[]> = {
 	openrouter: ['api'],
 	openai: ['oauth'],
 	'openai-compat': ['api'],
+	'zai-coding-plan': ['api'],
 	anthropic: ['api'],
 	google: ['api', 'oauth'],
 	minimax: ['api']
@@ -37,6 +38,7 @@ const readEnv = (key: string) => {
 const getEnvApiKey = (providerId: string) => {
 	if (providerId === 'openrouter') return readEnv('OPENROUTER_API_KEY');
 	if (providerId === 'opencode') return readEnv('OPENCODE_API_KEY');
+	if (providerId === 'zai-coding-plan') return readEnv('ZAI_CODING_PLAN_API_KEY');
 	if (providerId === 'minimax') return readEnv('MINIMAX_API_KEY');
 	return undefined;
 };
@@ -153,6 +155,8 @@ export const getProviderAuthHint = (providerId: string) => {
 			return 'Run "opencode auth --provider google" and enter an API key or OAuth.';
 		case 'openrouter':
 			return 'Set OPENROUTER_API_KEY or run "opencode auth --provider openrouter".';
+		case 'zai-coding-plan':
+			return 'Set ZAI_CODING_PLAN_API_KEY or run "btca connect -p zai-coding-plan" and enter your API key.';
 		case 'opencode':
 			return 'Set OPENCODE_API_KEY or run "opencode auth --provider opencode".';
 		case 'minimax':

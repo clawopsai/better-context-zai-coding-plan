@@ -87,6 +87,20 @@ export const BLESSED_MODELS: BlessedModel[] = [
 		isDefault: false
 	},
 	{
+		provider: 'zai-coding-plan',
+		model: 'GLM-4.7',
+		description: 'GLM-4.7 via Z.AI Coding Plan (API key).',
+		providerSetupUrl: 'https://docs.z.ai/api-reference/introduction',
+		isDefault: false
+	},
+	{
+		provider: 'zai-coding-plan',
+		model: 'GLM-4.5-air',
+		description: 'GLM-4.5-air via Z.AI Coding Plan (API key).',
+		providerSetupUrl: 'https://docs.z.ai/api-reference/introduction',
+		isDefault: false
+	},
+	{
 		provider: 'openai',
 		model: 'gpt-5.3-codex-spark',
 		description: 'GPT-5.3 Codex Spark (OAuth; uses your ChatGPT subscription).',

@@ -22,6 +22,10 @@ export const CURATED_MODELS: Record<string, { id: string; label: string }[]> = {
 		{ id: 'minimax/minimax-m2.1', label: 'MiniMax M2.1' },
 		{ id: 'moonshotai/kimi-k2.5', label: 'Moonshot Kimi K2.5' }
 	],
+	'zai-coding-plan': [
+		{ id: 'GLM-4.7', label: 'GLM-4.7' },
+		{ id: 'GLM-4.5-air', label: 'GLM-4.5-air' }
+	],
 	anthropic: [
 		{ id: 'claude-haiku-4-5-20251001', label: 'Claude Haiku 4.5 (2025-10-01)' },
 		{ id: 'claude-sonnet-4-5-20250929', label: 'Claude Sonnet 4.5 (2025-09-29)' }
@@ -40,6 +44,7 @@ export const PROVIDER_INFO: Record<string, { label: string; requiresAuth: boolea
 	openai: { label: 'OpenAI (GPT)', requiresAuth: true },
 	'openai-compat': { label: 'OpenAI Compatible', requiresAuth: false },
 	minimax: { label: 'MiniMax', requiresAuth: true },
+	'zai-coding-plan': { label: 'Z.AI Coding Plan', requiresAuth: true },
 	google: { label: 'Google (Gemini)', requiresAuth: true },
 	openrouter: { label: 'OpenRouter', requiresAuth: true }
 };
@@ -51,6 +56,7 @@ export const PROVIDER_AUTH_GUIDANCE: Record<string, string> = {
 	'openai-compat': 'Enter base URL, name, and model ID. API key is optional.',
 	anthropic: 'Anthropic uses API keys: paste your API key to continue.',
 	google: 'Google uses API keys: paste your API key to continue.',
+	'zai-coding-plan': 'Z.AI Coding Plan uses API keys: paste your API key to continue.',
 	openrouter: 'OpenRouter uses API keys: paste your API key to continue.',
 	opencode: 'OpenCode uses API keys: paste your API key to continue.'
 };
@@ -67,6 +73,7 @@ export const PROVIDER_MODEL_DOCS: Record<string, { label: string; url: string }>
 	},
 	opencode: { label: 'Model docs', url: 'https://opencode.ai/docs/zen/#endpoints' },
 	openrouter: { label: 'Model docs', url: 'https://openrouter.ai/models' },
+	'zai-coding-plan': { label: 'Model docs', url: 'https://docs.z.ai/devpack/tool/cursor' },
 	google: { label: 'Model docs', url: 'https://ai.google.dev/gemini-api/docs' },
 	'github-copilot': {
 		label: 'Model docs',
@@ -87,6 +94,10 @@ export const PROVIDER_SETUP_LINKS: Record<string, { label: string; url: string }
 		url: 'https://platform.minimax.io/user-center/basic-information'
 	},
 	openrouter: { label: 'Get OpenRouter API key', url: 'https://openrouter.ai/models' },
+	'zai-coding-plan': {
+		label: 'Z.AI coding plan setup',
+		url: 'https://docs.z.ai/devpack/tool/cursor'
+	},
 	google: { label: 'Get Google API key', url: 'https://aistudio.google.com/api-keys' },
 	anthropic: { label: 'Get Anthropic API key', url: 'https://platform.claude.com/dashboard' }
 };

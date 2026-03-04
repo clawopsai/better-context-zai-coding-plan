@@ -604,5 +604,26 @@ describe('Config', () => {
 			expect(savedGlobalConfig2.resources.length).toBe(1);
 			expect(savedGlobalConfig2.resources[0].name).toBe('new-resource');
 		});
+
+		it('updates to zai-coding-plan without requiring provider options', async () => {
+			process.chdir(testDir);
+
+			const config = await Config.load();
+			const nextProvider = 'zai-coding-plan';
+			const nextModel = 'GLM-4.7';
+
+			const result = await Effect.runPromise(config.updateModel(nextProvider, nextModel));
+
+			expect(result.provider).toBe(nextProvider);
+			expect(result.model).toBe(nextModel);
+			expect(config.provider).toBe(nextProvider);
+			expect(config.model).toBe(nextModel);
+
+			const savedGlobalConfig = JSON.parse(
+				await fs.readFile(path.join(testDir, '.config', 'btca', 'btca.config.jsonc'), 'utf-8')
+			);
+			expect(savedGlobalConfig.provider).toBe(nextProvider);
+			expect(savedGlobalConfig.model).toBe(nextModel);
+		});
 	});
 });

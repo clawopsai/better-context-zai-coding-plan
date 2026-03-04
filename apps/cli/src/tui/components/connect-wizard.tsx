@@ -279,6 +279,7 @@ export const ConnectWizard = (props: ConnectWizardProps) => {
 		if (
 			providerId === 'opencode' ||
 			providerId === 'openrouter' ||
+			providerId === 'zai-coding-plan' ||
 			providerId === 'anthropic' ||
 			providerId === 'google'
 		) {

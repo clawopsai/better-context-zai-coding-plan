@@ -61,6 +61,12 @@ OpenAI-compatible config requirements:
 - `model` (required) must match a model ID your server exposes.
 - The API key (if required) is stored in OpenCode auth, not in this config.
 
+Built-in provider notes:
+
+- `zai-coding-plan` does not require `providerOptions`.
+- It uses the built-in OpenAI-compatible base URL `https://api.z.ai/api/coding/paas/v4`.
+- Initial curated models are `GLM-4.7` and `GLM-4.5-air`.
+
 Defaults if the global config is missing:
 
 - `provider`: `opencode`

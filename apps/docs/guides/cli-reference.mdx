@@ -164,6 +164,10 @@ Behavior: When provider and model are provided, it updates the config directly. 
 For `github-copilot`, model selection is best-effort. GitHub Copilot may reject model IDs that
 appear in public model catalogs depending on the specific API endpoint, account, or org policy.
 
+For `zai-coding-plan`, btca uses the built-in OpenAI-compatible endpoint
+`https://api.z.ai/api/coding/paas/v4` and currently offers curated choices for `GLM-4.7` and
+`GLM-4.5-air`.
+
 For `openai-compat`, the interactive flow additionally prompts for:
 
 - Base URL (required): root URL of your OpenAI-compatible server.
